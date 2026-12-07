@@ -134,7 +134,8 @@ const DEFAULT_COPY = {
 			key in `error_${
 				| PasswordLoginError['type']
 				| PasswordRegisterError['type']
-				| PasswordChangeError['type']}`
+				| PasswordChangeError['type']
+			}`
 		]: string;
 	}
 	& Record<string, string>;

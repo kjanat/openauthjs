@@ -51,7 +51,7 @@
 		"jose": "6.2.15"
 	},
 	"devDependencies": {
-		"@tsconfig/node22": "catalog:",
+		"@tsconfig/node24": "catalog:",
 		"@types/node": "catalog:",
 		"arctic": "2.2.2",
 		"hono": "4.13.16",

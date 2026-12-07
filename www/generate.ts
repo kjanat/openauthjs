@@ -558,7 +558,8 @@ function renderSignatureAsType(signature: TypeDoc.SignatureReflection) {
 					parameter.type?.type === 'reflection'
 						&& parameter.type.declaration.kind === TypeDoc.ReflectionKind.TypeLiteral
 						? renderObjectTypeInline(parameter.type)
-						: renderType(parameter.type!)}`,
+						: renderType(parameter.type!)
+				}`,
 		)
 		.join(', ');
 	return `<code class="primitive">(${parameters}) => ${

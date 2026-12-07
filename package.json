@@ -23,7 +23,7 @@
 	"devDependencies": {
 		"@kjanat/fmt": "0.60.6",
 		"@kjanat/openauth": "workspace:*",
-		"@tsconfig/node22": "catalog:",
+		"@tsconfig/node24": "catalog:",
 		"@types/bun": "1.4.5",
 		"valibot": "catalog:"
 	},
