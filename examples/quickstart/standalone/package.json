@@ -10,7 +10,7 @@
 		"start": "next start"
 	},
 	"overrides": {
-		"postcss": "8.5.32"
+		"postcss": "8.5.34"
 	},
 	"dependencies": {
 		"@kjanat/openauth": "^0.5.0",
