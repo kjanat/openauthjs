@@ -21,7 +21,7 @@
 		"typescript": "catalog:"
 	},
 	"devDependencies": {
-		"@kjanat/fmt": "0.60.6",
+		"@kjanat/fmt": "0.65.0",
 		"@kjanat/openauth": "workspace:*",
 		"@tsconfig/node24": "catalog:",
 		"@types/bun": "1.4.5",
