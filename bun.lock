@@ -150,7 +150,7 @@
         "@tsconfig/node26": "catalog:",
         "@types/node": "catalog:",
         "arctic": "3.7.0",
-        "hono": "4.13.24",
+        "hono": "5.0.0",
         "tsrs": "0.20.1-ts7.1.0-beta",
         "typescript": "catalog:",
         "valibot": "catalog:",
@@ -158,7 +158,7 @@
       },
       "peerDependencies": {
         "arctic": "^2.2.2 || ^3.0.0",
-        "hono": "^4.0.0",
+        "hono": "^4.0.0 || ^5.0.0",
       },
     },
   },
@@ -1089,7 +1089,7 @@
 
     "hermes-parser": ["hermes-parser@0.25.1", "", { "dependencies": { "hermes-estree": "0.25.1" } }, "sha512-6pEjquH3rqaI6cYAXYPcz9MS4rY6R4ngRgrgfDshRptUZIc3lw0MCIJIGDj9++mfySOuPTHB4nrSW99BCvOPIA=="],
 
-    "hono": ["hono@4.13.24", "", {}, "sha512-p981GJXImXdtToFBi2P9SiopUeDDqGiFYj/J29F0bNw9QiiTS/pyU5MwA2VhJCOdg0BD9rCamVrxVSv23PxPeg=="],
+    "hono": ["hono@5.0.0", "", {}, "sha512-+EP4+PFiq78pifh+iQKBQFkavoP37i+ZAPaV1cVdU+fpBRe25Sp1M2pwZb01Ixt5d3GL5Hndtv9V9pGHgw7hxw=="],
 
     "hookified": ["hookified@1.15.1", "", {}, "sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg=="],
 
