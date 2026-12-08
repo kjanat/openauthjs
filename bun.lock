@@ -45,6 +45,7 @@
       "name": "lambda-api",
       "version": "0.0.0",
       "dependencies": {
+        "@hono/aws-lambda": "1.0.2",
         "@kjanat/openauth": "workspace:*",
       },
     },
@@ -127,6 +128,7 @@
       "name": "@openauthjs/example-issuer-aws",
       "version": "0.0.0",
       "dependencies": {
+        "@hono/aws-lambda": "1.0.2",
         "@kjanat/openauth": "workspace:*",
         "sst": "catalog:",
       },
@@ -142,6 +144,7 @@
       "name": "@kjanat/openauth",
       "version": "0.6.1",
       "dependencies": {
+        "@hono/aws-lambda": "1.0.2",
         "@standard-schema/spec": "1.1.0",
         "aws4fetch": "1.0.20",
         "jose": "6.3.0",
@@ -150,7 +153,7 @@
         "@tsconfig/node26": "catalog:",
         "@types/node": "catalog:",
         "arctic": "3.7.0",
-        "hono": "4.13.24",
+        "hono": "5.0.0",
         "tsrs": "0.20.1-ts7.1.0-beta",
         "typescript": "catalog:",
         "valibot": "catalog:",
@@ -158,7 +161,7 @@
       },
       "peerDependencies": {
         "arctic": "^2.2.2 || ^3.0.0",
-        "hono": "^4.0.0",
+        "hono": "^4.13.9 || ^5.0.0",
       },
     },
   },
@@ -442,6 +445,8 @@
     "@eslint/object-schema": ["@eslint/object-schema@3.0.5", "", {}, "sha512-vqTaUEgxzm+YDSdElad6PiRoX4t8VGDjCtt05zn4nU810UIx/uNEV7/lZJ6KwFThKZOzOxzXy48da+No7HZaMw=="],
 
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.7.3", "", { "dependencies": { "@eslint/core": "^1.2.1", "levn": "^0.4.1" } }, "sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q=="],
+
+    "@hono/aws-lambda": ["@hono/aws-lambda@1.0.2", "", { "peerDependencies": { "hono": ">=4.13.9 || ^5.0.0-0" } }, "sha512-oKS9eTVlijlWOD5rdZPJQBX8h5XzOzRwPLU/nBQ0I3kbzGqcu0fHWW7NY+h6GG4NXWPCT8RO9a9e8zEXvFGIXg=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 
@@ -1089,7 +1094,7 @@
 
     "hermes-parser": ["hermes-parser@0.25.1", "", { "dependencies": { "hermes-estree": "0.25.1" } }, "sha512-6pEjquH3rqaI6cYAXYPcz9MS4rY6R4ngRgrgfDshRptUZIc3lw0MCIJIGDj9++mfySOuPTHB4nrSW99BCvOPIA=="],
 
-    "hono": ["hono@4.13.24", "", {}, "sha512-p981GJXImXdtToFBi2P9SiopUeDDqGiFYj/J29F0bNw9QiiTS/pyU5MwA2VhJCOdg0BD9rCamVrxVSv23PxPeg=="],
+    "hono": ["hono@5.0.0", "", {}, "sha512-+EP4+PFiq78pifh+iQKBQFkavoP37i+ZAPaV1cVdU+fpBRe25Sp1M2pwZb01Ixt5d3GL5Hndtv9V9pGHgw7hxw=="],
 
     "hookified": ["hookified@1.15.1", "", {}, "sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg=="],
 

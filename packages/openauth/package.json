@@ -46,6 +46,7 @@
 		"typegen": "wrangler types -c wrangler.jsonc --include-env=false >/dev/null"
 	},
 	"dependencies": {
+		"@hono/aws-lambda": "1.0.2",
 		"@standard-schema/spec": "1.1.0",
 		"aws4fetch": "1.0.20",
 		"jose": "6.3.0"
@@ -54,7 +55,7 @@
 		"@tsconfig/node26": "catalog:",
 		"@types/node": "catalog:",
 		"arctic": "3.7.0",
-		"hono": "4.13.24",
+		"hono": "5.0.0",
 		"tsrs": "0.20.1-ts7.1.0-beta",
 		"typescript": "catalog:",
 		"valibot": "catalog:",
@@ -62,7 +63,7 @@
 	},
 	"peerDependencies": {
 		"arctic": "^2.2.2 || ^3.0.0",
-		"hono": "^4.0.0"
+		"hono": "^4.13.9 || ^5.0.0"
 	},
 	"publishConfig": {
 		"access": "public"

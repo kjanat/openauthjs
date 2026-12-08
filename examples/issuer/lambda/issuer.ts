@@ -1,7 +1,7 @@
 import { issuer } from '@kjanat/openauth';
 import { PasswordProvider } from '@kjanat/openauth/provider/password';
 import { PasswordUI } from '@kjanat/openauth/ui/password';
-import { handle } from 'hono/aws-lambda';
+import { handle } from '@hono/aws-lambda';
 import { subjects } from '../../subjects.js';
 
 async function getUser(email: string) {
