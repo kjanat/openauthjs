@@ -30,9 +30,9 @@
 	"packageManager": "bun@1.4.5",
 	"catalog": {
 		"valibot": "1.0.0-beta.15",
-		"@tsconfig/node26": "26.0.0",
+		"@tsconfig/node26": "26.0.2",
 		"typescript": "7.0.2",
-		"@types/node": "22.10.1",
+		"@types/node": "22.20.7",
 		"@types/react": "19.0.1",
 		"@types/react-dom": "19.0.2",
 		"react": "19.0.0",
