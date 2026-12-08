@@ -50,6 +50,12 @@
 			"allowedVersions": "<6.1"
 		},
 		{
+			"description": "TypeDoc in the docs site supports TypeScript 6.",
+			"matchFileNames": ["www/package.json"],
+			"matchPackageNames": ["typescript"],
+			"allowedVersions": "6.x"
+		},
+		{
 			"groupName": "astro",
 			"matchPackageNames": ["astro", "@astrojs/**", "toolbeam-docs-theme"]
 		},
