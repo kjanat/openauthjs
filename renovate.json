@@ -64,6 +64,45 @@
 		{
 			"groupName": "wrangler",
 			"matchPackageNames": ["wrangler"]
+		},
+		{
+			"groupName": "Node and TypeScript tooling",
+			"matchPackageNames": [
+				"@tsconfig/node*",
+				"@types/node",
+				"typescript"
+			],
+			"matchUpdateTypes": [
+				"minor",
+				"patch"
+			]
+		},
+		{
+			"groupName": "ESLint tooling",
+			"matchPackageNames": [
+				"eslint",
+				"@eslint/**",
+				"eslint-plugin-*",
+				"eslint-config-*",
+				"typescript-eslint",
+				"@typescript-eslint/**",
+				"globals"
+			],
+			"matchUpdateTypes": [
+				"minor",
+				"patch"
+			]
+		},
+		{
+			"groupName": "Deployment tooling",
+			"matchPackageNames": [
+				"sst",
+				"wrangler"
+			],
+			"matchUpdateTypes": [
+				"minor",
+				"patch"
+			]
 		}
 	]
 }
