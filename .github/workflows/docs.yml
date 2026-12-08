@@ -24,6 +24,7 @@ jobs:
         uses: withastro/action@v6
         with:
           path: www
+          build-cmd: (cd .. && bun install --frozen-lockfile) && bun run build
 
   deploy:
     needs: build
