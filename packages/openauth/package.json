@@ -53,7 +53,7 @@
 	"devDependencies": {
 		"@tsconfig/node26": "catalog:",
 		"@types/node": "catalog:",
-		"arctic": "2.2.2",
+		"arctic": "2.3.4",
 		"hono": "4.13.23",
 		"tsrs": "0.20.1-ts7.1.0-beta",
 		"typescript": "catalog:",
