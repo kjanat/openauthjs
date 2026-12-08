@@ -222,7 +222,7 @@ export default app;
 export default app;
 
 // Lambda
-import { handle } from 'hono/aws-lambda';
+import { handle } from '@hono/aws-lambda';
 export const handler = handle(app);
 
 // Node.js
