@@ -10,7 +10,7 @@
 	},
 	"dependencies": {
 		"@kjanat/openauth": "workspace:*",
-		"next": "15.5.29",
+		"next": "16.5.0",
 		"react": "catalog:",
 		"react-dom": "catalog:"
 	},
