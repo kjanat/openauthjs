@@ -28,6 +28,18 @@
 	],
 	"packageRules": [
 		{
+			"description": "Keep the standalone quickstarts on the published OpenAuth version together.",
+			"matchFileNames": [
+				"examples/quickstart/**/package.json"
+			],
+			"matchPackageNames": [
+				"@kjanat/openauth"
+			],
+			"groupName": "OpenAuth quickstarts",
+			"semanticCommitType": "chore",
+			"semanticCommitScope": "examples"
+		},
+		{
 			"matchUpdateTypes": ["major"],
 			"automerge": false
 		},
