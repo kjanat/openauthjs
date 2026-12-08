@@ -23,14 +23,14 @@
 	"devDependencies": {
 		"@kjanat/fmt": "0.65.0",
 		"@kjanat/openauth": "workspace:*",
-		"@tsconfig/node24": "catalog:",
+		"@tsconfig/node26": "catalog:",
 		"@types/bun": "1.4.5",
 		"valibot": "catalog:"
 	},
 	"packageManager": "bun@1.4.5",
 	"catalog": {
 		"valibot": "1.0.0-beta.15",
-		"@tsconfig/node24": "24.0.6",
+		"@tsconfig/node26": "26.0.0",
 		"typescript": "7.0.2",
 		"@types/node": "22.10.1",
 		"@types/react": "19.0.1",
