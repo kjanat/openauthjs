@@ -53,7 +53,7 @@
 	"devDependencies": {
 		"@tsconfig/node26": "catalog:",
 		"@types/node": "catalog:",
-		"arctic": "2.3.4",
+		"arctic": "3.7.0",
 		"hono": "4.13.24",
 		"tsrs": "0.20.1-ts7.1.0-beta",
 		"typescript": "catalog:",
@@ -61,7 +61,7 @@
 		"wrangler": "catalog:"
 	},
 	"peerDependencies": {
-		"arctic": "^2.2.2",
+		"arctic": "^2.2.2 || ^3.0.0",
 		"hono": "^4.0.0"
 	},
 	"publishConfig": {
