@@ -415,8 +415,7 @@ function renderInterfaces(
 				renderComment(i),
 				`</Segment>`,
 			];
-		}
-		else {
+		} else {
 			console.debug(`   ∟interface: ${i.name}`);
 			const properties = i.getChildrenByKind(TypeDoc.ReflectionKind.Property);
 			const methods = i.getChildrenByKind(TypeDoc.ReflectionKind.Method);
