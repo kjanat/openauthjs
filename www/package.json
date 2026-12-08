@@ -19,6 +19,6 @@
 		"toolbeam-docs-theme": "^0.4.8"
 	},
 	"devDependencies": {
-		"typedoc": "^0.27.5"
+		"typedoc": "^0.28.0"
 	}
 }
