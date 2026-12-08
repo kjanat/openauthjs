@@ -11,7 +11,7 @@
       "devDependencies": {
         "@kjanat/fmt": "0.60.6",
         "@kjanat/openauth": "workspace:*",
-        "@tsconfig/node24": "catalog:",
+        "@tsconfig/node26": "catalog:",
         "@types/bun": "1.4.5",
         "valibot": "catalog:",
       },
@@ -147,7 +147,7 @@
         "jose": "6.2.19",
       },
       "devDependencies": {
-        "@tsconfig/node24": "catalog:",
+        "@tsconfig/node26": "catalog:",
         "@types/node": "catalog:",
         "arctic": "2.2.2",
         "hono": "4.13.23",
@@ -169,7 +169,7 @@
     "postcss": "8.5.34",
   },
   "catalog": {
-    "@tsconfig/node24": "24.0.6",
+    "@tsconfig/node26": "26.0.0",
     "@types/node": "22.10.1",
     "@types/react": "19.0.1",
     "@types/react-dom": "19.0.2",
@@ -619,7 +619,7 @@
 
     "@swc/helpers": ["@swc/helpers@0.5.15", "", { "dependencies": { "tslib": "^2.8.0" } }, "sha512-JQ5TuMi45Owi4/BIMAJBoSQoOJu12oOk/gADqlcUL9JEdHB8vyjUSsxqeNXnmXHjYKMi2WcYtezGEEhqUI/E2g=="],
 
-    "@tsconfig/node24": ["@tsconfig/node24@24.0.6", "", {}, "sha512-/SK4JuydRQLGSCq7+hbiQ8fdAVR4Suv5EcBvkIAG3zo3GbXQvGoSclz4olL12Ar4OpH8gwGYJ67P4wwQqBRxKw=="],
+    "@tsconfig/node26": ["@tsconfig/node26@26.0.0", "", {}, "sha512-AlW882moMu/JzvTVjdGqJEsrqD5nSWHiFD7Aeuw6Rb58S4Aig+09mDUFFlXJx/y6/y77NwGYLlqhWxvolcC0sw=="],
 
     "@tsrs/darwin-arm64": ["@tsrs/darwin-arm64@0.20.1-ts7.1.0-beta", "", { "os": "darwin", "cpu": "arm64" }, "sha512-35FzlwW1basYFfHM4aEXD9ix/BJ7xfBM4/k0CLnooHVYKELg279gK5peLGQzI7IuTMWlwxt8IB9MRKT7GfKWXA=="],
 
