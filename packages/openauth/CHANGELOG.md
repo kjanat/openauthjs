@@ -1,5 +1,11 @@
 # @openauthjs/openauth
 
+## 0.6.1
+
+### Patch Changes
+
+- 44f5db6: Update the pinned `jose` runtime dependency from 6.2.15 to 6.2.19, picking up upstream JWT validation and remote JWKS timeout-handling fixes.
+
 ## 0.6.0
 
 ### Minor Changes
