@@ -402,20 +402,20 @@ function renderInterfaces(
 		.sort((a, b) => a.name.localeCompare(b.name));
 
 	return interfaces.map((i) => {
-		// render type alias as a type
-		if (i.kindOf(TypeDoc.ReflectionKind.TypeAlias)) {
+		// TypeDoc represents object-shaped aliases with members instead of a type.
+		if (i.kindOf(TypeDoc.ReflectionKind.TypeAlias) && i.type) {
 			return [
 				`## ${i.name}`,
 				`<Segment>`,
 				`<Section type="parameters">`,
 				`<InlineSection>`,
-				`**Type** ${renderType(i.type!)}`,
+				`**Type** ${renderType(i.type)}`,
 				`</InlineSection>`,
 				`</Section>`,
 				renderComment(i),
 				`</Segment>`,
 			];
-		} // render interface as a type
+		}
 		else {
 			console.debug(`   ∟interface: ${i.name}`);
 			const properties = i.getChildrenByKind(TypeDoc.ReflectionKind.Property);
