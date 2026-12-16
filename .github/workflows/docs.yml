@@ -16,8 +16,6 @@ jobs:
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v7
-      - name: Install
-        run: bun install --frozen-lockfile
       - name: Install, build, and upload your site
         uses: withastro/action@v6
         with: { path: www, build-cmd: bun run build }
