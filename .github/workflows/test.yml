@@ -12,12 +12,14 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
+        with: { bun-version: latest }
       - run: bun install --frozen-lockfile
-      - run: cd packages/openauth && bun run build
-      - run: cd packages/openauth && bun test
+      - working-directory: packages/openauth
+        name: build
+        run: bun run build
+      - working-directory: packages/openauth
+        name: test
+        run: bun test
