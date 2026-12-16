@@ -44,16 +44,10 @@
 			"automerge": false
 		},
 		{
-			"description": "typescript-eslint and Next.js 15 need TypeScript below 6.1.",
+			"description": "Keep the TypeScript 6 catalog compatible with TypeDoc, typescript-eslint and Next.js 15.",
 			"matchDepNames": ["typescript"],
 			"matchCurrentVersion": "<7",
 			"allowedVersions": "<6.1"
-		},
-		{
-			"description": "TypeDoc in the docs site supports TypeScript 6.",
-			"matchFileNames": ["www/package.json"],
-			"matchPackageNames": ["typescript"],
-			"allowedVersions": "6.x"
 		},
 		{
 			"groupName": "astro",

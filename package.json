@@ -5,6 +5,7 @@
 	"module": "index.ts",
 	"workspaces": [
 		"packages/openauth",
+		"www",
 		"examples/issuer/*",
 		"examples/client/*"
 	],

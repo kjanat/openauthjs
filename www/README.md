@@ -39,16 +39,17 @@ Static assets, like favicons, can be placed in the `public/` directory.
 
 ## 🧞 Commands
 
-All commands are run from the root of the project, from a terminal:
+Run these commands from `www/`. Bun uses the repository's root lockfile to install
+the site and OpenAuth dependencies together.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+```sh
+bun install --frozen-lockfile
+bun run build
+```
+
+Run `bun run dev` for the local server at `localhost:4321` or `bun run preview`
+to preview the built site in `dist/`.
+Use `bun run astro --help` to list Astro CLI commands.
 
 ## 👀 Want to learn more?
 
