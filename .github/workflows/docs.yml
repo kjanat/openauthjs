@@ -20,9 +20,7 @@ jobs:
         uses: withastro/action@v6
         with:
           path: www
-          build-cmd: |
-            bun install --cwd .. --frozen-lockfile --filter @kjanat/openauth
-            bun run build
+          package-manager: bun
 
   deploy:
     needs: build

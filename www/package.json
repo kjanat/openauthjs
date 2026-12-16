@@ -1,6 +1,7 @@
 {
 	"name": "www",
 	"version": "0.0.1",
+	"private": true,
 	"type": "module",
 	"scripts": {
 		"astro": "astro",
@@ -15,11 +16,12 @@
 		"@fontsource/ibm-plex-mono": "^5.1.0",
 		"astro": "^7.4.4",
 		"rehype-autolink-headings": "^7.1.0",
+		"satteri": "^0.10.3",
 		"sharp": "^0.35.5",
 		"toolbeam-docs-theme": "^0.4.8"
 	},
 	"devDependencies": {
 		"typedoc": "^0.28.0",
-		"typescript": "6.0.3"
+		"typescript": "catalog:ts6"
 	}
 }

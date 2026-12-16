@@ -39,12 +39,11 @@ Static assets, like favicons, can be placed in the `public/` directory.
 
 ## 🧞 Commands
 
-From `www/`, install the site dependencies and the OpenAuth workspace dependencies
-that TypeDoc needs to read the package's TypeScript configuration.
+Run these commands from `www/`. Bun uses the repository's root lockfile to install
+the site and OpenAuth dependencies together.
 
 ```sh
 bun install --frozen-lockfile
-bun install --cwd .. --frozen-lockfile --filter @kjanat/openauth
 bun run build
 ```
 
