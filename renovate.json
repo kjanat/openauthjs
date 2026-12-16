@@ -16,20 +16,6 @@
 		"github-actions[bot]@users.noreply.github.com"
 	],
 	"ignorePaths": ["**/node_modules/**"],
-	"customManagers": [
-		{
-			"customType": "regex",
-			"description": "Extract the top-level Bun catalogs that the built-in manager does not read.",
-			"managerFilePatterns": ["/^package\\.json$/"],
-			"matchStringsStrategy": "recursive",
-			"matchStrings": [
-				"\"catalogs?\"\\s*:\\s*\\{[\\s\\S]*?\\n\\t\\}",
-				"\"(?<depName>[^\"\\n]+)\"\\s*:\\s*\"(?:npm:(?<packageName>@?[^\"\\n]+?)@)?(?<currentValue>[^\"\\n:]+)\""
-			],
-			"datasourceTemplate": "npm",
-			"versioningTemplate": "npm"
-		}
-	],
 	"packageRules": [
 		{
 			"description": "Keep the standalone quickstarts on the published OpenAuth version together.",
@@ -54,59 +40,19 @@
 			"allowedVersions": "<6.1"
 		},
 		{
-			"groupName": "astro",
-			"matchPackageNames": ["astro", "@astrojs/**", "toolbeam-docs-theme"]
+			"matchDepTypes": ["bun.catalog.*"],
+			"matchPackageNames": ["@types/react", "@types/react-dom"],
+			"matchUpdateTypes": ["minor", "patch"],
+			"matchJsonata": ["$not(isBreaking = true) and $not(isVulnerabilityAlert = true)"],
+			"groupName": "Weekly dev dependencies",
+			"groupSingleUpdates": true
 		},
 		{
-			"groupName": "sveltekit",
-			"matchPackageNames": ["svelte", "svelte-check", "@sveltejs/**"]
-		},
-		{
-			"groupName": "react",
-			"matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"]
-		},
-		{
-			"groupName": "wrangler",
-			"matchPackageNames": ["wrangler"]
-		},
-		{
-			"groupName": "Node and TypeScript tooling",
-			"matchPackageNames": [
-				"@tsconfig/node*",
-				"@types/node",
-				"typescript"
-			],
-			"matchUpdateTypes": [
-				"minor",
-				"patch"
-			]
-		},
-		{
-			"groupName": "ESLint tooling",
-			"matchPackageNames": [
-				"eslint",
-				"@eslint/**",
-				"eslint-plugin-*",
-				"eslint-config-*",
-				"typescript-eslint",
-				"@typescript-eslint/**",
-				"globals"
-			],
-			"matchUpdateTypes": [
-				"minor",
-				"patch"
-			]
-		},
-		{
-			"groupName": "Deployment tooling",
-			"matchPackageNames": [
-				"sst",
-				"wrangler"
-			],
-			"matchUpdateTypes": [
-				"minor",
-				"patch"
-			]
+			"matchManagers": ["bun", "npm"],
+			"matchUpdateTypes": ["minor", "patch"],
+			"matchJsonata": ["$not(groupName) and $not(isBreaking = true) and $not(isVulnerabilityAlert = true)"],
+			"groupName": "Weekly dependencies",
+			"groupSingleUpdates": true
 		}
 	]
 }
