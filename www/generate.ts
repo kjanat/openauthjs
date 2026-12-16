@@ -924,11 +924,14 @@ async function build() {
 		tsconfig: '../packages/openauth/tsconfig.json',
 	});
 
+	if (app.logger.hasErrors()) throw new Error('Failed to load the TypeDoc configuration');
+
 	const project = await app.convert();
-	if (!project) throw new Error('Failed to convert project');
+	if (!project || app.logger.hasErrors()) throw new Error('Failed to convert the OpenAuth project');
 
 	// Generate JSON (generated for debugging purposes)
 	await app.generateJson(project, 'output/doc.json');
+	if (app.logger.hasErrors()) throw new Error('Failed to write the TypeDoc JSON output');
 
 	return project;
 }
