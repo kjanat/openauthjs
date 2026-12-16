@@ -9,18 +9,18 @@ on:
 jobs:
   format:
     runs-on: ubuntu-latest
-
     permissions:
       contents: write
       pull-requests: write
-
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.head_ref }}
-          fetch-depth: 0
+        with: { ref: "${{ github.head_ref }}", fetch-depth: 0 }
+        name: checkout
       - uses: oven-sh/setup-bun@v2
+        name: setup bun
       - run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          ./scripts/format
+          git config --local user.name  "github-actions[bot]"
+        name: git user
+      - run: ./scripts/format
+        name: format
