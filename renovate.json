@@ -40,7 +40,7 @@
 			"allowedVersions": "<6.1"
 		},
 		{
-			"matchDepTypes": ["bun.catalog.*"],
+			"matchDepTypes": ["bun.catalog", "bun.catalog.*"],
 			"matchPackageNames": ["@types/react", "@types/react-dom"],
 			"matchUpdateTypes": ["minor", "patch"],
 			"matchJsonata": ["$not(isBreaking = true) and $not(isVulnerabilityAlert = true)"],
@@ -48,7 +48,7 @@
 			"groupSingleUpdates": true
 		},
 		{
-			"matchManagers": ["bun", "npm"],
+			"matchManagers": ["bun", "npm", "custom.jsonata"],
 			"matchUpdateTypes": ["minor", "patch"],
 			"matchJsonata": ["$not(groupName) and $not(isBreaking = true) and $not(isVulnerabilityAlert = true)"],
 			"groupName": "Weekly dependencies",
