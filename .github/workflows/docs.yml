@@ -1,14 +1,10 @@
 name: docs
 
 on:
-  # Trigger the workflow every time you push to the `main` branch
-  # Using a different branch name? Replace `main` with your branch’s name
   push:
     branches: [master]
-  # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
 
-# Allow this job to clone the repo and create a page deployment
 permissions:
   contents: read
   pages: write
@@ -20,11 +16,11 @@ jobs:
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v7
+      - name: Install
+        run: bun install --frozen-lockfile
       - name: Install, build, and upload your site
         uses: withastro/action@v6
-        with:
-          path: www
-          build-cmd: (cd .. && bun install --frozen-lockfile) && bun run build
+        with: { path: www, build-cmd: bun run build }
 
   deploy:
     needs: build
