@@ -2,11 +2,14 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+Install the [standalone SST CLI](https://github.com/sst/sst/releases/tag/v4.17.2) on your PATH and configure AWS credentials. Run these commands in this directory:
 
 ```bash
-bun dev
+bun install
+sst dev
 ```
+
+SST sets `OPENAUTH_ISSUER` to the Auth component URL for the Next.js server. To run `bun dev` separately, set `OPENAUTH_ISSUER` to your running issuer URL first.
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 

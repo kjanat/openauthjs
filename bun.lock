@@ -114,9 +114,9 @@
       "version": "0.0.0",
       "dependencies": {
         "@kjanat/openauth": "workspace:*",
-        "sst": "catalog:",
       },
       "devDependencies": {
+        "sst": "catalog:",
         "wrangler": "catalog:",
       },
     },
@@ -130,6 +130,8 @@
       "dependencies": {
         "@hono/aws-lambda": "1.0.3",
         "@kjanat/openauth": "workspace:*",
+      },
+      "devDependencies": {
         "sst": "catalog:",
       },
     },
@@ -163,6 +165,9 @@
         "arctic": "^2.2.2 || ^3.0.0",
         "hono": "^4.13.9 || ^5.0.0",
       },
+      "optionalPeers": [
+        "arctic",
+      ],
     },
   },
   "trustedDependencies": [
