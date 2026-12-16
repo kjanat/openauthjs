@@ -41,9 +41,10 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "bun run script/build.ts",
+		"build": "bun script/build.ts",
 		"test": "bun test",
-		"typecheck": "bun run --silent typegen && tsrs --noEmit",
+		"pretypecheck": "bun run --silent typegen",
+		"typecheck": "tsrs --noEmit",
 		"typegen": "wrangler types -c wrangler.jsonc --include-env=false >/dev/null"
 	},
 	"dependencies": {
