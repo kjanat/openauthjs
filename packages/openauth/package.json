@@ -55,7 +55,7 @@
 		"@tsconfig/node26": "catalog:",
 		"@types/node": "catalog:",
 		"arctic": "3.7.0",
-		"hono": "5.0.1",
+		"hono": "5.0.2",
 		"tsrs": "0.20.1-ts7.1.0-beta",
 		"typescript": "catalog:",
 		"valibot": "catalog:",
