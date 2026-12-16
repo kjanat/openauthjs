@@ -2,7 +2,7 @@ import { issuer } from '@kjanat/openauth';
 import { CodeProvider } from '@kjanat/openauth/provider/code';
 import { MemoryStorage } from '@kjanat/openauth/storage/memory';
 import { CodeUI } from '@kjanat/openauth/ui/code';
-import { handle } from 'hono/aws-lambda';
+import { handle } from '@hono/aws-lambda';
 import { subjects } from './subjects';
 
 async function getUser(email: string) {
