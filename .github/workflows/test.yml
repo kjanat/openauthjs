@@ -23,3 +23,17 @@ jobs:
       - working-directory: packages/openauth
         name: test
         run: bun test
+
+  docs:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: latest }
+      - run: bun install --frozen-lockfile
+      - working-directory: www
+        name: Build API reference and documentation
+        run: bun run build
