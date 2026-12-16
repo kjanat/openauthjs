@@ -65,6 +65,11 @@
 		"arctic": "^2.2.2 || ^3.0.0",
 		"hono": "^4.13.9 || ^5.0.0"
 	},
+	"peerDependenciesMeta": {
+		"arctic": {
+			"optional": true
+		}
+	},
 	"publishConfig": {
 		"access": "public"
 	}

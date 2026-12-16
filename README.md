@@ -93,6 +93,8 @@ const app = issuer({
 })
 ```
 
+If you use `ArcticProvider`, install [Arctic](https://arcticjs.dev/) alongside OpenAuth with `bun add arctic`. Other providers work without Arctic.
+
 First we need to define some providers that are enabled - these are either third party identity providers like Google, GitHub, etc or built in flows like email/password or pin code. You can also implement your own. Let's try the GitHub provider.
 
 ```ts

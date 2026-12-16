@@ -5,10 +5,10 @@
 		"types": "wrangler types -c wrangler.jsonc --include-env=false"
 	},
 	"dependencies": {
-		"@kjanat/openauth": "workspace:*",
-		"sst": "catalog:"
+		"@kjanat/openauth": "workspace:*"
 	},
 	"devDependencies": {
+		"sst": "catalog:",
 		"wrangler": "catalog:"
 	}
 }

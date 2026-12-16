@@ -11,7 +11,7 @@ import nextAppLight from "./nextjs-light.png"
 We are going to create a new Next.js app, add authentication to it with OpenAuth, and deploy it with SST.
 
 :::tip[View source]
-You can [view the source](https://github.com/openauthjs/openauth/tree/master/examples/quickstart/sst) of this example in our repo.
+You can [view the source](https://github.com/kjanat/openauthjs/tree/master/examples/quickstart/sst) of this example in our repo.
 :::
 
 We are going to authenticate users by sending them a code to verify their email address.
@@ -31,15 +31,9 @@ We are picking **TypeScript** and not selecting **ESLint**.
 
 ---
 
-##### Init SST
+##### Install SST
 
-Now let's initialize SST in our app.
-
-```bash
-bunx sst@latest init
-```
-
-Select the defaults and pick **AWS**. This'll create a `sst.config.ts` file in your project root.
+Install the [standalone SST CLI](https://github.com/sst/sst/releases/tag/v4.17.2) on your PATH and configure AWS credentials. We'll create `sst.config.ts` directly.
 
 ---
 
@@ -114,26 +108,39 @@ export const subjects = createSubjects({
 Let's install our dependencies.
 
 ```bash
-bun add @kjanat/openauth valibot hono @hono/aws-lambda
+bun add @kjanat/openauth valibot @hono/aws-lambda
 ```
 
 ---
 
 ##### Add Auth component
 
-Now let's add this to our SST app. Replace the `run` function in `sst.config.ts` with the following.
+Create `sst.config.ts` in the project root. SST supplies the issuer URL to the Next.js server through `OPENAUTH_ISSUER` during development, builds, and deployment.
 
-```ts title="sst.config.ts" {6}
-const auth = new sst.aws.Auth("MyAuth", {
-  issuer: "auth/index.handler",
-});
+```ts title="sst.config.ts"
+/// <reference path="./.sst/platform/config.d.ts" />
 
-new sst.aws.Nextjs("MyWeb", {
-  link: [auth]
-});
+export default $config({
+  app(input) {
+    return {
+      name: "oa-nextjs",
+      removal: input?.stage === "production" ? "retain" : "remove",
+      protect: input?.stage === "production",
+      home: "aws",
+    }
+  },
+  async run() {
+    const auth = new sst.aws.Auth("MyAuth", {
+      issuer: "auth/index.handler",
+    })
+
+    new sst.aws.Nextjs("MyWeb", {
+      link: [auth],
+      environment: { OPENAUTH_ISSUER: auth.url },
+    })
+  },
+})
 ```
-
-This is defining our OpenAuth component and linking it to our Next.js app.
 
 ---
 
@@ -142,7 +149,7 @@ This is defining our OpenAuth component and linking it to our Next.js app.
 Run the following to start dev mode. This'll start SST, your Next.js app, and your OpenAuth server.
 
 ```bash
-bunx sst dev
+sst dev
 ```
 
 Once complete, it should give you the URL of your OpenAuth server.
@@ -160,14 +167,12 @@ Also click on **MyWeb** in the sidebar and open your Next.js app by going to `ht
 
 Next, let's add our OpenAuth client to our Next.js app. Add the following to `app/auth.ts`.
 
-```ts title="app/auth.ts" {7}
-import { Resource } from "sst"
+```ts title="app/auth.ts"
 import { createClient } from "@kjanat/openauth/client"
 import { cookies as getCookies } from "next/headers"
 
 export const client = createClient({
   clientID: "nextjs",
-  issuer: Resource.MyAuth.url
 })
 
 export async function setTokens(access: string, refresh: string) {
@@ -192,7 +197,7 @@ export async function setTokens(access: string, refresh: string) {
 }
 ```
 
-Here we are _linking_ to our auth server. And once the user is authenticated, we'll be saving their access and refresh tokens in _http only_ cookies.
+The client reads `OPENAUTH_ISSUER` automatically. Once the user authenticates, we save their access and refresh tokens in HTTP-only cookies.
 
 ---
 
@@ -409,7 +414,7 @@ This should log you in and print your user ID.
 Now let's deploy your app to AWS.
 
 ```bash
-bunx sst deploy --stage production
+sst deploy --stage production
 ```
 
 You can use any stage name here but it's good to create a new stage for production.

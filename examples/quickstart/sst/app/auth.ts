@@ -1,10 +1,8 @@
 import { createClient } from '@kjanat/openauth/client';
 import { cookies as getCookies } from 'next/headers';
-import { Resource } from 'sst';
 
 export const client = createClient({
 	clientID: 'nextjs',
-	issuer: Resource.MyAuth.url,
 });
 
 export async function setTokens(access: string, refresh: string) {
