@@ -39,7 +39,9 @@
  * @packageDocumentation
  */
 import type { StandardSchemaV1 } from '@standard-schema/spec';
-import { createLocalJWKSet, decodeJwt, errors, JSONWebKeySet, jwtVerify } from 'jose';
+import { decodeJwtUnverified } from 'micro509/jose';
+import { ExpiredTokenError, tokenLimits } from './internal/jwt-compatibility.js';
+import { readVerificationKeys, verifyToken, type VerificationKeys } from './internal/jwt.js';
 import {
 	InvalidAccessTokenError,
 	InvalidAuthorizationCodeError,
@@ -550,7 +552,7 @@ export interface Client {
  * @param input - Configure the client.
  */
 export function createClient(input: ClientInput): Client {
-	const jwksCache = new Map<string, ReturnType<typeof createLocalJWKSet>>();
+	const jwksCache = new Map<string, VerificationKeys>();
 	const issuerCache = new Map<string, WellKnown>();
 	const issuer = input.issuer || process.env.OPENAUTH_ISSUER;
 	if (!issuer) throw new Error('No issuer');
@@ -570,8 +572,7 @@ export function createClient(input: ClientInput): Client {
 		const wk = await getIssuer();
 		const cached = jwksCache.get(issuer!);
 		if (cached) return cached;
-		const keyset = (await (f || fetch)(wk.jwks_uri).then((r) => r.json())) as JSONWebKeySet;
-		const result = createLocalJWKSet(keyset);
+		const result = await readVerificationKeys(await f(wk.jwks_uri));
 		jwksCache.set(issuer!, result);
 		return result;
 	}
@@ -659,14 +660,15 @@ export function createClient(input: ClientInput): Client {
 			opts?: RefreshOptions,
 		): Promise<RefreshSuccess | RefreshError> {
 			if (opts && opts.access) {
-				const decoded = decodeJwt(opts.access);
-				if (!decoded) {
+				const decoded = decodeJwtUnverified(opts.access, tokenLimits);
+				if (!decoded.ok) {
 					return {
 						err: new InvalidAccessTokenError(),
 					};
 				}
 				// allow 30s window for expiration
-				if ((decoded.exp || 0) > Date.now() / 1000 + 30) {
+				const exp = decoded.value.claims.exp;
+				if (typeof exp === 'number' && exp > Date.now() / 1000 + 30) {
 					return {
 						err: false,
 					};
@@ -718,7 +720,7 @@ export function createClient(input: ClientInput): Client {
 		): Promise<VerifyResult<T> | VerifyError> {
 			const jwks = await getJWKS();
 			try {
-				const result = await jwtVerify<{
+				const result = await verifyToken<{
 					mode: 'access';
 					type: keyof T;
 					properties: StandardSchemaV1.InferInput<T[keyof T]>;
@@ -741,7 +743,7 @@ export function createClient(input: ClientInput): Client {
 					err: new InvalidSubjectError(),
 				};
 			} catch (e) {
-				if (e instanceof errors.JWTExpired && options?.refresh) {
+				if (e instanceof ExpiredTokenError && options?.refresh) {
 					const refreshed = await this.refresh(options.refresh);
 					if (refreshed.err) return refreshed;
 					const verified = await result.verify(

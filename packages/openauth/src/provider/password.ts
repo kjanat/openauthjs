@@ -558,7 +558,7 @@ export function PasswordProvider(
 	};
 }
 
-import * as jose from 'jose';
+import { base64UrlDecode, base64UrlEncode } from 'micro509/jose';
 import { TextEncoder } from 'node:util';
 
 interface HashedPassword {}
@@ -594,8 +594,8 @@ export function PBKDF2Hasher(opts?: { iterations?: number }): PasswordHasher<{
 				keyMaterial,
 				256,
 			);
-			const hashBase64 = jose.base64url.encode(new Uint8Array(hash));
-			const saltBase64 = jose.base64url.encode(salt);
+			const hashBase64 = base64UrlEncode(new Uint8Array(hash));
+			const saltBase64 = base64UrlEncode(salt);
 			return {
 				hash: hashBase64,
 				salt: saltBase64,
@@ -605,7 +605,8 @@ export function PBKDF2Hasher(opts?: { iterations?: number }): PasswordHasher<{
 		async verify(password, compare) {
 			const encoder = new TextEncoder();
 			const passwordBytes = encoder.encode(password);
-			const salt = jose.base64url.decode(compare.salt);
+			const salt = base64UrlDecode(compare.salt);
+			if (!salt) return false;
 			const params = {
 				name: 'PBKDF2',
 				hash: 'SHA-256',
@@ -620,7 +621,7 @@ export function PBKDF2Hasher(opts?: { iterations?: number }): PasswordHasher<{
 				['deriveBits'],
 			);
 			const hash = await crypto.subtle.deriveBits(params, keyMaterial, 256);
-			const hashBase64 = jose.base64url.encode(new Uint8Array(hash));
+			const hashBase64 = base64UrlEncode(new Uint8Array(hash));
 			return hashBase64 === compare.hash;
 		},
 	};
