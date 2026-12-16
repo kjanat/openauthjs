@@ -188,7 +188,9 @@ export type Prettify<T> =
 	& {};
 
 import { cors } from 'hono/cors';
-import { compactDecrypt, CompactEncrypt, jwtVerify, SignJWT } from 'jose';
+import { decryptCompactJwe, encryptCompactJwe, signJwt } from 'micro509/jose';
+import { unwrap } from 'micro509/result';
+import { verifyToken } from './internal/jwt.js';
 import { MissingParameterError, OauthError, UnauthorizedClientError, UnknownStateError } from './error.js';
 import { encryptionKeys, legacySigningKeys, signingKeys } from './keys.js';
 import { validatePKCE } from './pkce.js';
@@ -628,11 +630,14 @@ export function issuer<
 	}
 
 	async function encrypt(value: any) {
-		return await new CompactEncrypt(
-			new TextEncoder().encode(JSON.stringify(value)),
-		)
-			.setProtectedHeader({ alg: 'RSA-OAEP-512', enc: 'A256GCM' })
-			.encrypt(await encryptionKey().then((k) => k.public));
+		return unwrap(
+			await encryptCompactJwe({
+				publicKey: (await encryptionKey()).public,
+				plaintext: new TextEncoder().encode(JSON.stringify(value)),
+				algorithm: 'RSA-OAEP-512',
+				encryption: 'A256GCM',
+			}),
+		);
 	}
 
 	async function resolveSubject(type: string, properties: any) {
@@ -686,25 +691,25 @@ export function issuer<
 			);
 		}
 		const accessTimeUsed = Math.floor((value.timeUsed ?? Date.now()) / 1000);
+		const expiresAt = Math.floor(accessTimeUsed + value.ttl.access);
+		if (!Number.isFinite(expiresAt)) throw new TypeError('Invalid access token expiration');
+		const key = await signingKey();
 		return {
-			access: await new SignJWT({
-				mode: 'access',
-				type: value.type,
-				properties: value.properties,
-				aud: value.clientID,
-				iss: issuer(ctx),
-				sub: value.subject,
-			})
-				.setIssuedAt(accessTimeUsed)
-				.setExpirationTime(Math.floor(accessTimeUsed + value.ttl.access))
-				.setProtectedHeader(
-					await signingKey().then((k) => ({
-						alg: k.alg,
-						kid: k.id,
-						typ: 'JWT',
-					})),
-				)
-				.sign(await signingKey().then((item) => item.private)),
+			access: await signJwt({
+				algorithm: 'ES256',
+				privateKey: key.private,
+				header: { kid: key.id },
+				claims: {
+					mode: 'access',
+					type: value.type,
+					properties: value.properties,
+					aud: value.clientID,
+					iss: issuer(ctx),
+					sub: value.subject,
+					iat: accessTimeUsed,
+					exp: expiresAt,
+				},
+			}),
 			expiresIn: Math.floor(
 				accessTimeUsed + value.ttl.access - Date.now() / 1000,
 			),
@@ -713,14 +718,14 @@ export function issuer<
 	}
 
 	async function decrypt(value: string) {
-		return JSON.parse(
-			new TextDecoder().decode(
-				await compactDecrypt(
-					value,
-					await encryptionKey().then((v) => v.private),
-				).then((value) => value.plaintext),
-			),
+		const { plaintext } = unwrap(
+			await decryptCompactJwe(value, {
+				privateKey: (await encryptionKey()).private,
+				keyManagementAlgorithms: ['RSA-OAEP-512'],
+				contentEncryptionAlgorithms: ['A256GCM'],
+			}),
 		);
+		return JSON.parse(new TextDecoder().decode(plaintext));
 	}
 
 	function issuer(ctx: Context) {
@@ -1167,11 +1172,11 @@ export function issuer<
 			);
 		}
 
-		const result = await jwtVerify<{
+		const result = await verifyToken<{
 			mode: 'access';
 			type: keyof SubjectSchema;
 			properties: StandardSchemaV1.InferInput<SubjectSchema[keyof SubjectSchema]>;
-		}>(token, () => signingKey().then((item) => item.public), {
+		}>(token, (await signingKey()).public, {
 			issuer: issuer(c),
 		});
 

@@ -1,8 +1,13 @@
-import { exportJWK, exportPKCS8, exportSPKI, generateKeyPair, importPKCS8, importSPKI, JWK } from 'jose';
+import { exportPublicJwk, generateKeyPair, importPrivateKeyPemOrThrow, importSpkiPemOrThrow } from 'micro509/keys';
 import { Storage, StorageAdapter } from './storage/storage.js';
 
 const signingAlg = 'ES256';
 const encryptionAlg = 'RSA-OAEP-512';
+const keyAlgorithms = {
+	ES256: { kind: 'ecdsa', curve: 'P-256' },
+	RS512: { kind: 'rsa', hash: 'SHA-512' },
+	'RSA-OAEP-512': { kind: 'rsa', scheme: 'oaep', hash: 'SHA-512' },
+} as const;
 
 interface SerializedKeyPair {
 	id: string;
@@ -20,7 +25,31 @@ export interface KeyPair {
 	private: CryptoKey;
 	created: Date;
 	expired?: Date;
-	jwk: JWK;
+	jwk: Partial<JsonWebKey> & {
+		kid?: string;
+		x5c?: string[];
+		x5t?: string;
+		'x5t#S256'?: string;
+		x5u?: string;
+		pub?: string;
+		priv?: string;
+	};
+}
+
+async function loadKeyPair(value: SerializedKeyPair, alg: keyof typeof keyAlgorithms): Promise<KeyPair> {
+	const algorithm = keyAlgorithms[alg];
+	const publicKey = await importSpkiPemOrThrow(value.publicKey, algorithm);
+	const privateKey = await importPrivateKeyPemOrThrow(value.privateKey, algorithm, { extractable: false });
+	const { ext, key_ops, alg: webCryptoAlgorithm, ...jwk } = await exportPublicJwk(publicKey);
+	return {
+		id: value.id,
+		alg,
+		created: new Date(value.created),
+		expired: value.expired ? new Date(value.expired) : undefined,
+		public: publicKey,
+		private: privateKey,
+		jwk: { ...jwk, kid: value.id },
+	};
 }
 
 /**
@@ -29,25 +58,12 @@ export interface KeyPair {
 export async function legacySigningKeys(
 	storage: StorageAdapter,
 ): Promise<KeyPair[]> {
-	const alg = 'RS512';
 	const results = [] as KeyPair[];
 	const scanner = Storage.scan<SerializedKeyPair>(storage, ['oauth:key']);
 	for await (const [_key, value] of scanner) {
-		const publicKey = await importSPKI(value.publicKey, alg, {
-			extractable: true,
-		});
-		const privateKey = await importPKCS8(value.privateKey, alg);
-		const jwk = await exportJWK(publicKey);
-		jwk.kid = value.id;
-		results.push({
-			id: value.id,
-			alg,
-			created: new Date(value.created),
-			public: publicKey,
-			private: privateKey,
-			expired: new Date(1735858114000),
-			jwk,
-		});
+		const key = await loadKeyPair(value, 'RS512');
+		key.expired = new Date(1735858114000);
+		results.push(key);
 	}
 	return results;
 }
@@ -56,33 +72,18 @@ export async function signingKeys(storage: StorageAdapter): Promise<KeyPair[]> {
 	const results = [] as KeyPair[];
 	const scanner = Storage.scan<SerializedKeyPair>(storage, ['signing:key']);
 	for await (const [_key, value] of scanner) {
-		const publicKey = await importSPKI(value.publicKey, value.alg, {
-			extractable: true,
-		});
-		const privateKey = await importPKCS8(value.privateKey, value.alg);
-		const jwk = await exportJWK(publicKey);
-		jwk.kid = value.id;
-		jwk.use = 'sig';
-		results.push({
-			id: value.id,
-			alg: signingAlg,
-			created: new Date(value.created),
-			expired: value.expired ? new Date(value.expired) : undefined,
-			public: publicKey,
-			private: privateKey,
-			jwk,
-		});
+		const key = await loadKeyPair(value, signingAlg);
+		key.jwk.use = 'sig';
+		results.push(key);
 	}
 	results.sort((a, b) => b.created.getTime() - a.created.getTime());
 	if (results.filter((item) => !item.expired).length) return results;
 
-	const key = await generateKeyPair(signingAlg, {
-		extractable: true,
-	});
+	const key = await generateKeyPair(keyAlgorithms[signingAlg]);
 	const serialized: SerializedKeyPair = {
 		id: crypto.randomUUID(),
-		publicKey: await exportSPKI(key.publicKey),
-		privateKey: await exportPKCS8(key.privateKey),
+		publicKey: await key.exportSpkiPem(),
+		privateKey: await key.exportPkcs8Pem(),
 		created: Date.now(),
 		alg: signingAlg,
 	};
@@ -96,32 +97,16 @@ export async function encryptionKeys(
 	const results = [] as KeyPair[];
 	const scanner = Storage.scan<SerializedKeyPair>(storage, ['encryption:key']);
 	for await (const [_key, value] of scanner) {
-		const publicKey = await importSPKI(value.publicKey, value.alg, {
-			extractable: true,
-		});
-		const privateKey = await importPKCS8(value.privateKey, value.alg);
-		const jwk = await exportJWK(publicKey);
-		jwk.kid = value.id;
-		results.push({
-			id: value.id,
-			alg: encryptionAlg,
-			created: new Date(value.created),
-			expired: value.expired ? new Date(value.expired) : undefined,
-			public: publicKey,
-			private: privateKey,
-			jwk,
-		});
+		results.push(await loadKeyPair(value, encryptionAlg));
 	}
 	results.sort((a, b) => b.created.getTime() - a.created.getTime());
 	if (results.filter((item) => !item.expired).length) return results;
 
-	const key = await generateKeyPair(encryptionAlg, {
-		extractable: true,
-	});
+	const key = await generateKeyPair(keyAlgorithms[encryptionAlg]);
 	const serialized: SerializedKeyPair = {
 		id: crypto.randomUUID(),
-		publicKey: await exportSPKI(key.publicKey),
-		privateKey: await exportPKCS8(key.privateKey),
+		publicKey: await key.exportSpkiPem(),
+		privateKey: await key.exportPkcs8Pem(),
 		created: Date.now(),
 		alg: encryptionAlg,
 	};

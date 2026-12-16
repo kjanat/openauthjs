@@ -1,17 +1,27 @@
-import { JWTPayload, jwtVerify, SignJWT } from 'jose';
+import { JWS_ALGORITHMS, type JsonObject, signJwt } from 'micro509/jose';
+import { type JWTPayload, verifyToken } from './internal/jwt.js';
+import { signAdditionalJwt } from './internal/jwt-compatibility.js';
 
 export namespace jwt {
-	export function create(
+	export async function create(
 		payload: JWTPayload,
 		algorithm: string,
 		privateKey: CryptoKey,
 	) {
-		return new SignJWT(payload)
-			.setProtectedHeader({ alg: algorithm, typ: 'JWT', kid: 'sst' })
-			.sign(privateKey);
+		for (const value of [payload.iat, payload.nbf, payload.exp]) {
+			if (value !== undefined && !Number.isFinite(value)) throw new TypeError('Invalid JWT timestamp');
+		}
+		const supported = JWS_ALGORITHMS.find((name) => name === algorithm);
+		if (!supported) return signAdditionalJwt(payload, algorithm, privateKey);
+		return signJwt({
+			claims: payload as JsonObject,
+			algorithm: supported,
+			privateKey,
+			header: { kid: 'sst' },
+		});
 	}
 
 	export function verify<T>(token: string, publicKey: CryptoKey) {
-		return jwtVerify<T>(token, publicKey);
+		return verifyToken<T>(token, publicKey);
 	}
 }

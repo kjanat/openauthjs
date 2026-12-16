@@ -1,9 +1,9 @@
-import { base64url } from 'jose';
+import { base64UrlEncode } from 'micro509/jose';
 
 function generateVerifier(length: number): string {
 	const buffer = new Uint8Array(length);
 	crypto.getRandomValues(buffer);
-	return base64url.encode(buffer);
+	return base64UrlEncode(buffer);
 }
 
 async function generateChallenge(verifier: string, method: 'S256' | 'plain') {
@@ -11,7 +11,7 @@ async function generateChallenge(verifier: string, method: 'S256' | 'plain') {
 	const encoder = new TextEncoder();
 	const data = encoder.encode(verifier);
 	const hash = await crypto.subtle.digest('SHA-256', data);
-	return base64url.encode(new Uint8Array(hash));
+	return base64UrlEncode(new Uint8Array(hash));
 }
 
 export async function generatePKCE(length: number = 64) {

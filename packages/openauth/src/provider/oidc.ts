@@ -18,7 +18,7 @@
  */
 
 import { JWTPayload } from 'hono/utils/jwt/types';
-import { createLocalJWKSet, JSONWebKeySet, jwtVerify } from 'jose';
+import { readVerificationKeys, verifyToken } from '../internal/jwt.js';
 import { WellKnown } from '../client.js';
 import { OauthError } from '../error.js';
 import { getRelativeUrl, lazy } from '../util.js';
@@ -118,8 +118,7 @@ export function OidcProvider(
 			.then((r) => r.jwks_uri)
 			.then(async (uri) => {
 				const r = await fetch(uri);
-				if (!r.ok) throw new Error(await r.text());
-				return createLocalJWKSet((await r.json()) as JSONWebKeySet);
+				return readVerificationKeys(r);
 			})
 	);
 
@@ -164,7 +163,7 @@ export function OidcProvider(
 				if (!idToken) {
 					throw new OauthError('invalid_request', 'Missing id_token');
 				}
-				const result = await jwtVerify(idToken.toString(), await jwks(), {
+				const result = await verifyToken(idToken.toString(), await jwks(), {
 					audience: config.clientID,
 				});
 				if (result.payload.nonce !== provider.nonce) {

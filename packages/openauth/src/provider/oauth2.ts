@@ -21,7 +21,7 @@
  * @packageDocumentation
  */
 
-import { createRemoteJWKSet, jwtVerify } from 'jose';
+import { readVerificationKeys, verifyToken } from '../internal/jwt.js';
 import { OauthError } from '../error.js';
 import { generatePKCE } from '../pkce.js';
 import { getRelativeUrl } from '../util.js';
@@ -183,8 +183,14 @@ export function Oauth2Provider(
 		let idTokenPayload: Record<string, any> | null = null;
 		if (config.endpoint.jwks) {
 			const jwksEndpoint = new URL(config.endpoint.jwks);
-			const jwks = createRemoteJWKSet(jwksEndpoint);
-			const { payload } = await jwtVerify(json.id_token, jwks, {
+			const response = await fetch(jwksEndpoint, {
+				headers: { Accept: 'application/json, application/jwk-set+json' },
+				redirect: 'manual',
+				signal: AbortSignal.timeout(5000),
+			});
+			if (response.status !== 200) throw new Error('JWKS request failed');
+			const jwks = await readVerificationKeys(response);
+			const { payload } = await verifyToken(json.id_token, jwks, {
 				audience: config.clientID,
 			});
 			idTokenPayload = payload;
