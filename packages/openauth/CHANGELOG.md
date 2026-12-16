@@ -1,5 +1,11 @@
 # @openauthjs/openauth
 
+## 0.7.0
+
+### Minor Changes
+
+- f21602f: Arctic is now an optional peer dependency. If you use `ArcticProvider` and relied on automatic installation, add Arctic directly to your application with `bun add arctic@^2.2.2` or `bun add arctic@^3`, matching the major version you use.
+
 ## 0.6.1
 
 ### Patch Changes
