@@ -5,7 +5,8 @@
 	"type": "module",
 	"scripts": {
 		"astro": "astro",
-		"build": "bun generate.ts && astro build",
+		"prebuild": "bun ./generate.ts",
+		"build": "astro build",
 		"dev": "astro dev",
 		"preview": "astro preview",
 		"start": "astro dev"
