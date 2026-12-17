@@ -13,7 +13,7 @@
 		"postcss": "8.5.35"
 	},
 	"dependencies": {
-		"@kjanat/openauth": "^0.6.0",
+		"@kjanat/openauth": "^0.7.0",
 		"next": "16.5.2",
 		"react": "^19.0.0",
 		"react-dom": "^19.0.0",
