@@ -27,7 +27,8 @@
 			],
 			"groupName": "OpenAuth quickstarts",
 			"semanticCommitType": "chore",
-			"semanticCommitScope": "examples"
+			"semanticCommitScope": "examples",
+			"automerge": true
 		},
 		{
 			"matchUpdateTypes": ["major"],
@@ -45,14 +46,16 @@
 			"matchUpdateTypes": ["minor", "patch"],
 			"matchJsonata": ["$not(isBreaking = true) and $not(isVulnerabilityAlert = true)"],
 			"groupName": "Weekly dev dependencies",
-			"groupSingleUpdates": true
+			"groupSingleUpdates": true,
+			"automerge": true
 		},
 		{
 			"matchManagers": ["bun", "npm", "custom.jsonata"],
 			"matchUpdateTypes": ["minor", "patch"],
 			"matchJsonata": ["$not(groupName) and $not(isBreaking = true) and $not(isVulnerabilityAlert = true)"],
 			"groupName": "Weekly dependencies",
-			"groupSingleUpdates": true
+			"groupSingleUpdates": true,
+			"automerge": true
 		}
 	]
 }
