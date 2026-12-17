@@ -51,7 +51,7 @@
 		"@hono/aws-lambda": "1.0.3",
 		"@standard-schema/spec": "1.1.0",
 		"aws4fetch": "1.0.20",
-		"micro509": "0.21.0"
+		"micro509": "0.22.0"
 	},
 	"devDependencies": {
 		"@tsconfig/node26": "catalog:",

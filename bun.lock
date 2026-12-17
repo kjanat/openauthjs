@@ -149,7 +149,7 @@
         "@hono/aws-lambda": "1.0.3",
         "@standard-schema/spec": "1.1.0",
         "aws4fetch": "1.0.20",
-        "micro509": "0.21.0",
+        "micro509": "0.22.0",
       },
       "devDependencies": {
         "@tsconfig/node26": "catalog:",
@@ -1408,7 +1408,7 @@
 
     "mdurl": ["mdurl@2.1.0", "", {}, "sha512-1+HBaOx0zi/dQWht8rNv9MYf9qqpqL/kxI0hXImU6Y547zM6Sni8BQibt7ifgMcYtQg41ao3Ivd6cnSM86inpg=="],
 
-    "micro509": ["micro509@0.21.0", "", {}, "sha512-kibY2V/3++C9IEaPfUQW/ygPUl22NZ6PGaLdUL0FXMdiLZ95ZtQbTdMLQT6dVxXw+X2553a8WQw1cKpJ5TF/hA=="],
+    "micro509": ["micro509@0.22.0", "", {}, "sha512-KphHXevjZ9Ladob6c4RSb8IEopzcQJmdPvdZImRs2sSKZ8XrYQu88Ff95jXGJ7e7JMsjYlHnJTryklWXFt0Hpg=="],
 
     "micromark": ["micromark@4.0.3", "", { "dependencies": { "@types/debug": "^4.0.0", "debug": "^4.0.0", "decode-named-character-reference": "^1.0.0", "devlop": "^1.0.0", "micromark-core-commonmark": "^2.0.0", "micromark-factory-space": "^2.0.0", "micromark-util-character": "^2.0.0", "micromark-util-chunked": "^2.0.0", "micromark-util-combine-extensions": "^2.0.0", "micromark-util-decode-numeric-character-reference": "^2.0.0", "micromark-util-edit-map": "^1.0.0", "micromark-util-encode": "^2.0.0", "micromark-util-normalize-identifier": "^2.0.0", "micromark-util-resolve-all": "^2.0.0", "micromark-util-sanitize-uri": "^2.0.0", "micromark-util-subtokenize": "^2.0.0", "micromark-util-symbol": "^2.0.0", "micromark-util-types": "^2.0.0" } }, "sha512-oGYfQzHSG5dOMovQcJ3fyTmZlWAWpi0XA0sJwJs+i6OT88o1+Jtw/8z0CmdowSLxGhhFK89rQ/oXph/wN02PNw=="],
 
