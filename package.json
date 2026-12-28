@@ -28,7 +28,7 @@
 		"@types/bun": "1.4.5",
 		"valibot": "catalog:"
 	},
-	"packageManager": "bun@1.4.5",
+	"packageManager": "bun@1.5.0",
 	"catalog": {
 		"valibot": "1.6.0",
 		"@tsconfig/node26": "26.0.2",
